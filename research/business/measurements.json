@@ -1,0 +1,142 @@
+{
+  "source": "context/Twist Craft.xlsb; exact duplicate sales excluded from money totals",
+  "model": "rules + popularity fallback, not the neural ensemble",
+  "checks_month": 589.5,
+  "mean_receipt": 2008.2167980927338,
+  "revenue_month": 1183843.8024756624,
+  "sd_receipt": 1975.6336893439702,
+  "hint_sd_offline_proxy": 81.14575341897452,
+  "months": [
+    {
+      "m": 5,
+      "checks": 635,
+      "revenue": 1248530.9717849921,
+      "avg": 1966.190506748019,
+      "multi": 426
+    },
+    {
+      "m": 6,
+      "checks": 522,
+      "revenue": 991841.0419359985,
+      "avg": 1900.0786243984646,
+      "multi": 344
+    },
+    {
+      "m": 7,
+      "checks": 528,
+      "revenue": 1079687.626593994,
+      "avg": 2044.8629291552916,
+      "multi": 346
+    },
+    {
+      "m": 8,
+      "checks": 609,
+      "revenue": 1304483.8478099965,
+      "avg": 2142.009602315265,
+      "multi": 412
+    },
+    {
+      "m": 9,
+      "checks": 616,
+      "revenue": 1200258.231924999,
+      "avg": 1948.4711557224011,
+      "multi": 419
+    },
+    {
+      "m": 10,
+      "checks": 627,
+      "revenue": 1278261.0948039945,
+      "avg": 2038.6939311068493,
+      "multi": 386
+    }
+  ],
+  "base": {
+    "n": 386,
+    "hits": 47,
+    "hit3": 0.12176165803108809,
+    "offer_median": 26.75,
+    "offer_mean": 220.76490405872192,
+    "hit_price_mean": 143.80743085106383,
+    "zero_share": 0.13557858376511225
+  },
+  "price_filter": {
+    "n": 386,
+    "hits": 53,
+    "hit3": 0.13730569948186527,
+    "offer_median": 64.2,
+    "offer_mean": 257.00291191709846,
+    "hit_price_mean": 144.5867783018868,
+    "zero_share": 0.0
+  },
+  "scenarios": [
+    {
+      "name": "Пессимистичный",
+      "shown": 0.5,
+      "acceptance": 0.02,
+      "added_price": 26.75,
+      "margin": 0.4,
+      "subscription": 990,
+      "revenue_month": 157.69125000000003,
+      "net_month": -1012.89225,
+      "net_year": -12154.707
+    },
+    {
+      "name": "Базовый",
+      "shown": 0.7,
+      "acceptance": 0.05,
+      "added_price": 143.80743085106383,
+      "margin": 0.5,
+      "subscription": 490,
+      "revenue_month": 2967.1068170345743,
+      "net_month": 873.1971585172872,
+      "net_year": 10478.365902207446
+    },
+    {
+      "name": "Оптимистичный",
+      "shown": 0.9,
+      "acceptance": 0.1,
+      "added_price": 300,
+      "margin": 0.6,
+      "subscription": 0,
+      "revenue_month": 15916.500000000002,
+      "net_month": 9395.156250000002,
+      "net_year": 112741.87500000003
+    }
+  ],
+  "assumptions": "Conversion is independent of offline Hit@3; no observed causal uplift.",
+  "pairs_posthoc": [
+    {
+      "trigger": "Гортензия",
+      "candidate": "Смесь для цветов \"ЦВЕТОВАZA\"",
+      "train_receipts": 99,
+      "train_joint": 84,
+      "confidence": 0.8484848484848485,
+      "lift": 3.350191192796349,
+      "price": 21.4,
+      "october_receipts": 25,
+      "october_joint": 6
+    },
+    {
+      "trigger": "Эустома",
+      "candidate": "Пистакия пучок",
+      "train_receipts": 169,
+      "train_joint": 78,
+      "confidence": 0.46153846153846156,
+      "lift": 3.9156761605741197,
+      "price": 963.0,
+      "october_receipts": 19,
+      "october_joint": 8
+    },
+    {
+      "trigger": "Гипсофила",
+      "candidate": "Оазис кирпич зеленый",
+      "train_receipts": 148,
+      "train_joint": 54,
+      "confidence": 0.36486486486486486,
+      "lift": 4.442496890195635,
+      "price": 256.8,
+      "october_receipts": 20,
+      "october_joint": 6
+    }
+  ]
+}

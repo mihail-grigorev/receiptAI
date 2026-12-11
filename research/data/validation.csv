@@ -1,0 +1,6 @@
+﻿mode,checks,hits,hit_at_3_pct,recommended_skus,training_skus
+popular,419,44,10.5,10,671
+full,419,60,14.32,48,671
+small,419,55,13.13,54,549
+price,419,64,15.27,51,659
+both,419,57,13.6,53,547

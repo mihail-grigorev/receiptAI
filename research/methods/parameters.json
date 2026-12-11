@@ -1,0 +1,531 @@
+{
+  "base_commit": "7c49301",
+  "compare_py_sha256": "cc70b655a578",
+  "protocol": {
+    "train_months": [
+      5,
+      6,
+      7,
+      8
+    ],
+    "valid_month": 9,
+    "final_fit_months": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "test_month": 10,
+    "k": 3,
+    "hidden_item": "min sha256(receipt_id|pn_id_external)",
+    "selection": "max Hit@3 на сентябре, затем MRR@3, затем охват",
+    "bootstrap": {
+      "reps": 3000,
+      "seed": 35
+    }
+  },
+  "grid": {
+    "popularity": [
+      {}
+    ],
+    "rules": [
+      {
+        "min_count": 1,
+        "min_lift": 1.0,
+        "agg": "max"
+      },
+      {
+        "min_count": 1,
+        "min_lift": 1.0,
+        "agg": "sum"
+      },
+      {
+        "min_count": 1,
+        "min_lift": 1.5,
+        "agg": "max"
+      },
+      {
+        "min_count": 1,
+        "min_lift": 1.5,
+        "agg": "sum"
+      },
+      {
+        "min_count": 1,
+        "min_lift": 2.0,
+        "agg": "max"
+      },
+      {
+        "min_count": 1,
+        "min_lift": 2.0,
+        "agg": "sum"
+      },
+      {
+        "min_count": 2,
+        "min_lift": 1.0,
+        "agg": "max"
+      },
+      {
+        "min_count": 2,
+        "min_lift": 1.0,
+        "agg": "sum"
+      },
+      {
+        "min_count": 2,
+        "min_lift": 1.5,
+        "agg": "max"
+      },
+      {
+        "min_count": 2,
+        "min_lift": 1.5,
+        "agg": "sum"
+      },
+      {
+        "min_count": 2,
+        "min_lift": 2.0,
+        "agg": "max"
+      },
+      {
+        "min_count": 2,
+        "min_lift": 2.0,
+        "agg": "sum"
+      },
+      {
+        "min_count": 3,
+        "min_lift": 1.0,
+        "agg": "max"
+      },
+      {
+        "min_count": 3,
+        "min_lift": 1.0,
+        "agg": "sum"
+      },
+      {
+        "min_count": 3,
+        "min_lift": 1.5,
+        "agg": "max"
+      },
+      {
+        "min_count": 3,
+        "min_lift": 1.5,
+        "agg": "sum"
+      },
+      {
+        "min_count": 3,
+        "min_lift": 2.0,
+        "agg": "max"
+      },
+      {
+        "min_count": 3,
+        "min_lift": 2.0,
+        "agg": "sum"
+      },
+      {
+        "min_count": 5,
+        "min_lift": 1.0,
+        "agg": "max"
+      },
+      {
+        "min_count": 5,
+        "min_lift": 1.0,
+        "agg": "sum"
+      },
+      {
+        "min_count": 5,
+        "min_lift": 1.5,
+        "agg": "max"
+      },
+      {
+        "min_count": 5,
+        "min_lift": 1.5,
+        "agg": "sum"
+      },
+      {
+        "min_count": 5,
+        "min_lift": 2.0,
+        "agg": "max"
+      },
+      {
+        "min_count": 5,
+        "min_lift": 2.0,
+        "agg": "sum"
+      },
+      {
+        "min_count": 10,
+        "min_lift": 1.0,
+        "agg": "max"
+      },
+      {
+        "min_count": 10,
+        "min_lift": 1.0,
+        "agg": "sum"
+      },
+      {
+        "min_count": 10,
+        "min_lift": 1.5,
+        "agg": "max"
+      },
+      {
+        "min_count": 10,
+        "min_lift": 1.5,
+        "agg": "sum"
+      },
+      {
+        "min_count": 10,
+        "min_lift": 2.0,
+        "agg": "max"
+      },
+      {
+        "min_count": 10,
+        "min_lift": 2.0,
+        "agg": "sum"
+      }
+    ],
+    "item_similarity": [
+      {
+        "measure": "cosine",
+        "shrink": 0
+      },
+      {
+        "measure": "cosine",
+        "shrink": 5
+      },
+      {
+        "measure": "cosine",
+        "shrink": 20
+      },
+      {
+        "measure": "jaccard",
+        "shrink": 0
+      },
+      {
+        "measure": "jaccard",
+        "shrink": 5
+      },
+      {
+        "measure": "jaccard",
+        "shrink": 20
+      }
+    ],
+    "hybrid": [
+      {
+        "min_count": 1,
+        "min_lift": 1.0,
+        "agg": "max",
+        "level": "category_1",
+        "fill": "same_category"
+      },
+      {
+        "min_count": 1,
+        "min_lift": 1.0,
+        "agg": "max",
+        "level": "category_1",
+        "fill": "category_pairs"
+      },
+      {
+        "min_count": 1,
+        "min_lift": 1.0,
+        "agg": "max",
+        "level": "category_2",
+        "fill": "same_category"
+      },
+      {
+        "min_count": 1,
+        "min_lift": 1.0,
+        "agg": "max",
+        "level": "category_2",
+        "fill": "category_pairs"
+      },
+      {
+        "min_count": 1,
+        "min_lift": 1.0,
+        "agg": "sum",
+        "level": "category_1",
+        "fill": "same_category"
+      },
+      {
+        "min_count": 1,
+        "min_lift": 1.0,
+        "agg": "sum",
+        "level": "category_1",
+        "fill": "category_pairs"
+      },
+      {
+        "min_count": 1,
+        "min_lift": 1.0,
+        "agg": "sum",
+        "level": "category_2",
+        "fill": "same_category"
+      },
+      {
+        "min_count": 1,
+        "min_lift": 1.0,
+        "agg": "sum",
+        "level": "category_2",
+        "fill": "category_pairs"
+      },
+      {
+        "min_count": 2,
+        "min_lift": 1.0,
+        "agg": "max",
+        "level": "category_1",
+        "fill": "same_category"
+      },
+      {
+        "min_count": 2,
+        "min_lift": 1.0,
+        "agg": "max",
+        "level": "category_1",
+        "fill": "category_pairs"
+      },
+      {
+        "min_count": 2,
+        "min_lift": 1.0,
+        "agg": "max",
+        "level": "category_2",
+        "fill": "same_category"
+      },
+      {
+        "min_count": 2,
+        "min_lift": 1.0,
+        "agg": "max",
+        "level": "category_2",
+        "fill": "category_pairs"
+      },
+      {
+        "min_count": 2,
+        "min_lift": 1.0,
+        "agg": "sum",
+        "level": "category_1",
+        "fill": "same_category"
+      },
+      {
+        "min_count": 2,
+        "min_lift": 1.0,
+        "agg": "sum",
+        "level": "category_1",
+        "fill": "category_pairs"
+      },
+      {
+        "min_count": 2,
+        "min_lift": 1.0,
+        "agg": "sum",
+        "level": "category_2",
+        "fill": "same_category"
+      },
+      {
+        "min_count": 2,
+        "min_lift": 1.0,
+        "agg": "sum",
+        "level": "category_2",
+        "fill": "category_pairs"
+      },
+      {
+        "min_count": 3,
+        "min_lift": 1.0,
+        "agg": "max",
+        "level": "category_1",
+        "fill": "same_category"
+      },
+      {
+        "min_count": 3,
+        "min_lift": 1.0,
+        "agg": "max",
+        "level": "category_1",
+        "fill": "category_pairs"
+      },
+      {
+        "min_count": 3,
+        "min_lift": 1.0,
+        "agg": "max",
+        "level": "category_2",
+        "fill": "same_category"
+      },
+      {
+        "min_count": 3,
+        "min_lift": 1.0,
+        "agg": "max",
+        "level": "category_2",
+        "fill": "category_pairs"
+      },
+      {
+        "min_count": 3,
+        "min_lift": 1.0,
+        "agg": "sum",
+        "level": "category_1",
+        "fill": "same_category"
+      },
+      {
+        "min_count": 3,
+        "min_lift": 1.0,
+        "agg": "sum",
+        "level": "category_1",
+        "fill": "category_pairs"
+      },
+      {
+        "min_count": 3,
+        "min_lift": 1.0,
+        "agg": "sum",
+        "level": "category_2",
+        "fill": "same_category"
+      },
+      {
+        "min_count": 3,
+        "min_lift": 1.0,
+        "agg": "sum",
+        "level": "category_2",
+        "fill": "category_pairs"
+      },
+      {
+        "min_count": 5,
+        "min_lift": 1.0,
+        "agg": "max",
+        "level": "category_1",
+        "fill": "same_category"
+      },
+      {
+        "min_count": 5,
+        "min_lift": 1.0,
+        "agg": "max",
+        "level": "category_1",
+        "fill": "category_pairs"
+      },
+      {
+        "min_count": 5,
+        "min_lift": 1.0,
+        "agg": "max",
+        "level": "category_2",
+        "fill": "same_category"
+      },
+      {
+        "min_count": 5,
+        "min_lift": 1.0,
+        "agg": "max",
+        "level": "category_2",
+        "fill": "category_pairs"
+      },
+      {
+        "min_count": 5,
+        "min_lift": 1.0,
+        "agg": "sum",
+        "level": "category_1",
+        "fill": "same_category"
+      },
+      {
+        "min_count": 5,
+        "min_lift": 1.0,
+        "agg": "sum",
+        "level": "category_1",
+        "fill": "category_pairs"
+      },
+      {
+        "min_count": 5,
+        "min_lift": 1.0,
+        "agg": "sum",
+        "level": "category_2",
+        "fill": "same_category"
+      },
+      {
+        "min_count": 5,
+        "min_lift": 1.0,
+        "agg": "sum",
+        "level": "category_2",
+        "fill": "category_pairs"
+      }
+    ]
+  },
+  "selected": {
+    "popularity": {},
+    "rules": {
+      "min_count": 1,
+      "min_lift": 1.0,
+      "agg": "sum"
+    },
+    "item_similarity": {
+      "measure": "cosine",
+      "shrink": 5
+    },
+    "hybrid": {
+      "min_count": 1,
+      "min_lift": 1.0,
+      "agg": "sum",
+      "level": "category_2",
+      "fill": "same_category"
+    }
+  },
+  "september": {
+    "popularity": {
+      "params": {},
+      "n": 419,
+      "hits1": 31,
+      "hits3": 44,
+      "hit1": 0.074,
+      "hit3": 0.105,
+      "mrr3": 0.0883,
+      "coverage": 0.0149,
+      "delta_hit3_vs_popularity": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "rules": {
+      "params": {
+        "min_count": 1,
+        "min_lift": 1.0,
+        "agg": "sum"
+      },
+      "n": 419,
+      "hits1": 42,
+      "hits3": 69,
+      "hit1": 0.1002,
+      "hit3": 0.1647,
+      "mrr3": 0.1273,
+      "coverage": 0.079,
+      "delta_hit3_vs_popularity": [
+        0.0597,
+        0.0358,
+        0.0835
+      ]
+    },
+    "item_similarity": {
+      "params": {
+        "measure": "cosine",
+        "shrink": 5
+      },
+      "n": 419,
+      "hits1": 25,
+      "hits3": 61,
+      "hit1": 0.0597,
+      "hit3": 0.1456,
+      "mrr3": 0.0994,
+      "coverage": 0.1565,
+      "delta_hit3_vs_popularity": [
+        0.0406,
+        0.0143,
+        0.0668
+      ]
+    },
+    "hybrid": {
+      "params": {
+        "min_count": 1,
+        "min_lift": 1.0,
+        "agg": "sum",
+        "level": "category_2",
+        "fill": "same_category"
+      },
+      "n": 419,
+      "hits1": 42,
+      "hits3": 69,
+      "hit1": 0.1002,
+      "hit3": 0.1647,
+      "mrr3": 0.1273,
+      "coverage": 0.0969,
+      "delta_hit3_vs_popularity": [
+        0.0597,
+        0.0358,
+        0.0835
+      ]
+    }
+  }
+}

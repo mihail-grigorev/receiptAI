@@ -1,0 +1,8 @@
+﻿method,n,hit1_percent,hit3_percent,mrr3,coverage3_percent,hits3_inferred,source,values_are_rounded
+popularity,386,3.11,8.29,0.0566,0.9,32,experiment_1.ipynb saved output,True
+rules,386,6.22,12.18,0.0885,6.44,47,experiment_1.ipynb saved output,True
+item_similarity,386,7.77,11.66,0.0933,14.93,45,experiment_1.ipynb saved output,True
+hybrid,386,6.22,12.18,0.0885,7.98,47,experiment_1.ipynb saved output,True
+rubert_tiny2,386,10.88,18.91,0.1425,9.4,73,experiment_1.ipynb saved output,True
+multilingual_e5_small,386,10.1,20.47,0.1438,8.88,79,experiment_1.ipynb saved output,True
+rubert_tiny2+rules@0.8,386,9.84,17.62,0.1308,7.21,68,experiment_1.ipynb saved output,True

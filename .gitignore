@@ -8,3 +8,14 @@ __pycache__/
 node_modules/
 ~$*
 .ipynb_checkpoints/
+.notebook_review/
+Проекция/
+output/
+output_v2/
+outputs/
+*.zip
+*.pt
+*.npy
+*.npz
+*.safetensors
+.pytest_cache/

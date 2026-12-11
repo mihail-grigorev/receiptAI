@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Рекомендательная система для цветочного магазина · receiptAI</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- SVG-фильтры RGB-расслоения (каналы R и B сдвигаются в стороны) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="rgb-split-strong" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+      <feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r"/>
+      <feOffset in="r" dx="-26" dy="0" result="r2"/>
+      <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="g"/>
+      <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="b"/>
+      <feOffset in="b" dx="26" dy="0" result="b2"/>
+      <feBlend in="r2" in2="g" mode="screen" result="rg"/>
+      <feBlend in="rg" in2="b2" mode="screen"/>
+    </filter>
+    <filter id="rgb-split-soft" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+      <feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r"/>
+      <feOffset in="r" dx="-7" dy="0" result="r2"/>
+      <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="g"/>
+      <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="b"/>
+      <feOffset in="b" dx="7" dy="0" result="b2"/>
+      <feBlend in="r2" in2="g" mode="screen" result="rg"/>
+      <feBlend in="rg" in2="b2" mode="screen"/>
+    </filter>
+    <filter id="rgb-split-hover" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+      <feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r"/>
+      <feOffset in="r" dx="-4" dy="0" result="r2"/>
+      <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="g"/>
+      <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="b"/>
+      <feOffset in="b" dx="4" dy="0" result="b2"/>
+      <feBlend in="r2" in2="g" mode="screen" result="rg"/>
+      <feBlend in="rg" in2="b2" mode="screen"/>
+    </filter>
+  </defs>
+</svg>
+
+<div class="vignette"></div>
+
+<div class="viewport">
+<div class="stage" id="stage">
+  <nav class="pager" id="pager"></nav>
+
+  <!-- ============ 1. ТИТУЛ ============ -->
+  <section class="slide s-title">
+    <header class="top" data-in="1">
+      <span class="pill r">Москва · 2026</span>
+    </header>
+
+    <h1 class="hero rgb-in" data-in="1">
+      <span class="l1">РЕКОМЕНДАТЕЛЬНАЯ</span>
+      <span class="l2">система</span>
+    </h1>
+
+    <figure class="photo" data-depth="1" data-in="3" style="left:770px; top:540px; width:380px; height:215px;">
+      <div class="move"><div class="frame" data-label="букет крупно"><img src="photos/t1.jpg" alt=""></div></div></figure>
+    <figure class="photo" data-depth="1.6" data-in="4" style="left:120px; top:560px; width:300px; height:195px;">
+      <div class="move"><div class="frame" data-label="витрина / прилавок"><img src="photos/t2.jpg" alt=""></div></div></figure>
+    <figure class="photo" data-depth="1.6" data-in="4" style="left:1500px; top:560px; width:300px; height:195px;">
+      <div class="move"><div class="frame" data-label="руки флориста"><img src="photos/t4.jpg" alt=""></div></div></figure>
+
+    <p class="sub" data-in="2">для цветочного магазина на основе чековых данных<br><em>с применением классических и нейросетевых методов ИИ</em></p>
+
+    <div class="meta" data-in="5">
+      <div><span class="label">Участники</span><strong>Григорьев М., Езиев Р., Ивашкин Е., Медведев И., Сластников Н., Филиппов М. · ИСТ04</strong></div>
+      <div><span class="label">Научный руководитель</span><strong>Мантейфель Елена Алексеевна</strong></div>
+      <div><span class="label">Заказчик</span><strong>Эвотор ОФД (Платформа ОФД)</strong></div>
+    </div>
+  </section>
+<section class="slide s-problem">
+    <header class="top" data-in="1">
+      <span class="mono r">02 / 10</span>
+    </header>
+
+    <div class="head">
+      <div class="label" data-in="1">01 — Проблема малого бизнеса</div>
+      <h2 class="rgb-in" data-in="2">Флорист не успевает думать, <em>что ещё предложить</em></h2>
+    </div>
+
+    <figure class="photo" data-depth="1.2" data-in="3" style="left:1360px; top:190px; width:440px; height:420px;">
+      <div class="move"><div class="frame" data-label="флорист у кассы"><img src="photos/s2.jpg" alt=""></div></div></figure>
+
+    <div class="cols">
+      <div class="col" data-in="4"><h3>Проблема <span class="mono">/01</span></h3>
+        <p>Флорист собирает букет и общается с покупателем. На подсказку у кассы — секунды.</p></div>
+      <div class="col" data-in="5"><h3>Следствие <span class="mono">/02</span></h3>
+        <p>Магазин теряет допродажи, хотя связи между товарами и их названиями уже есть в чеках.</p></div>
+      <div class="col q" data-in="6"><h3>Вопрос <span class="mono">/03</span></h3>
+        <p>Можно ли <mark>по составу корзины</mark> точно подсказать, что покупатель возьмёт ещё?</p></div>
+    </div>
+
+    <footer class="bottom" data-in="6">
+      <span></span>
+      <span class="mono">Конкурс научных проектов · Эвотор ОФД</span>
+    </footer>
+  </section>
+<section class="slide s-goal">
+    <header class="top" data-in="1">
+      <span class="mono r">03 / 10</span>
+    </header>
+    <div class="head"><div class="label" data-in="1">02 — Цель и задачи проекта</div></div>
+    <div class="gl">
+      <div class="big-word rgb-in" data-in="2">Цель</div>
+      <p class="goal" data-in="3">Разработать и экспериментально проверить рекомендательную систему с методами ИИ, которая по обезличенным чекам помогает цветочному магазину <em>выбирать дополнения к покупке</em> и формулировать <em>практические решения владельцу.</em></p>
+      <div class="chips" data-in="4"><span>обезличенные чеки</span><span>Two-Tower + Set-Attention</span><span>подсказка у кассы</span><span>17 графиков опытов</span></div>
+    </div>
+    <div class="gr">
+      <span class="label" data-in="2">Шесть задач — и где они на слайдах</span>
+      <div class="tgrid">
+        <div class="tcard glass tilt" data-in="3"><div class="tc-top"><span class="num">01</span><span class="go" data-go="4">→ слайд 4</span></div><p>Очистить чековый датасет и собрать обучающие корзины</p></div>
+        <div class="tcard glass tilt" data-in="3"><div class="tc-top"><span class="num">02</span><span class="go" data-go="5">→ слайд 5</span></div><p>Сравнить правила, EASE и нейросети с языковыми энкодерами</p></div>
+        <div class="tcard glass tilt" data-in="4"><div class="tc-top"><span class="num">03</span><span class="go" data-go="8">→ слайды 8–9</span></div><p>Провести две серии ИИ-экспериментов на временных срезах</p></div>
+        <div class="tcard glass tilt" data-in="4"><div class="tc-top"><span class="num">04</span><span class="go" data-go="6">→ слайды 6–7</span></div><p>Спроектировать архитектуру и сценарий работы у кассы</p></div>
+        <div class="tcard glass tilt" data-in="5"><div class="tc-top"><span class="num">05</span><span class="go" data-go="10">→ слайд 10</span></div><p>Исследовать холодный старт, сегменты чеков и экономику</p></div>
+        <div class="tcard glass tilt" data-in="5"><div class="tc-top"><span class="num">06</span><span class="go" data-go="10">→ слайд 10</span></div><p>Сформулировать выводы, ограничения и план A/B-пилота</p></div>
+      </div>
+    </div>
+    <footer class="bottom" data-in="6">
+      <span></span>
+      <span class="mono">Конкурс научных проектов · Эвотор ОФД</span>
+    </footer>
+  </section>
+<section class="slide s-data">
+    <header class="top" data-in="1">
+      <span class="mono r">04 / 10</span>
+    </header>
+    <div class="head">
+      <div class="label" data-in="1">03 — Описание чековых данных</div>
+      <h2 class="ttl rgb-in" data-in="2">Из 15 555 строк получили <em>3 537 чеков</em></h2>
+    </div>
+
+    <div class="receipt" data-in="3">
+      <h4>ЧЕК · ПРИХОД</h4>
+      <ul>
+        <li><span>Эустома</span><i></i><span>1</span></li>
+        <li><span>Смесь для цветов</span><i></i><span>1</span></li>
+        <li><span>Лента пластик белая</span><i></i><span>1</span></li>
+        <li><span>Пистакия пучок</span><i></i><span>1</span></li>
+        <li><span>Плёнка матовая</span><i></i><span>1</span></li>
+      </ul>
+      <div class="tot"><span>store_35 · Twist Craft</span><span>05–10.2026</span></div>
+      <div class="note">медиана — 2 SKU · среднее — 4,29 SKU</div>
+    </div>
+
+    <div class="flow">
+      <div class="stage-col" data-in="3">
+        <span class="mono">/01 Что было</span>
+        <div class="stat"><div class="num big" data-count="15555">15 555</div><div class="cap">строк в исходной выгрузке</div></div>
+        <div class="stat"><div class="num mid" data-count="13">13</div><div class="cap">полей: чек, SKU, текст, категории</div></div>
+        <span class="arrow"></span>
+      </div>
+      <div class="stage-col cut" data-in="4">
+        <span class="mono">/02 Что сделали</span>
+        <div class="stat"><div class="num mid">−34</div><div class="cap">строки возвратов (6 чеков) убрали</div></div>
+        <div class="stat"><div class="num mid">−78</div><div class="cap">точных дублей строк убрали</div></div>
+        <div class="stat"><div class="num mid">set</div><div class="cap">объединили повторы SKU внутри чека</div></div>
+        <span class="arrow"></span>
+      </div>
+      <div class="stage-col" data-in="5">
+        <span class="mono">/03 Корзины обучения</span>
+        <div class="stat"><div class="num big" data-count="3537">3 537</div><div class="cap">чеков продаж (2 333 с ≥ 2 SKU)</div></div>
+        <div class="stat"><div class="num mid" data-count="15175">15 175</div><div class="cap">уникальных пар «чек — SKU»</div></div>
+        <div class="stat"><div class="num mid" data-count="882">882</div><div class="cap">товара в 16 категориях</div></div>
+      </div>
+    </div>
+    <footer class="bottom" data-in="6">
+      <span class="concl">Единый набор baskets.csv связывает классический бейзлайн и оба ИИ-эксперимента</span>
+      <span class="mono">Конкурс научных проектов · Эвотор ОФД</span>
+    </footer>
+  </section>
+<section class="slide s-methods">
+    <header class="top" data-in="1">
+      <span class="mono r">05 / 10</span>
+    </header>
+    <div class="head">
+      <div class="label" data-in="1">04 — Эволюция исследуемых методов ИИ</div>
+      <h2 class="ttl rgb-in" data-in="2">От частот и правил — <em>к вниманию над корзиной</em></h2>
+    </div>
+    <div class="cards">
+      <div class="card glass tilt" data-in="3"><span class="mono">/01 · База</span><h3>Правила и гибрид</h3><q>что берут вместе</q>
+        <div class="how">Popularity, ассоциативные правила (confidence, lift &gt; 1), косинусное сходство и гибрид с fallback по категории.</div></div>
+      <div class="card glass tilt" data-in="4"><span class="mono">/02 · Матрица</span><h3>Модель EASE</h3><q>линейные веса пар</q>
+        <div class="how">Замкнутое решение G = XᵀX + λI с нулевой диагональю: учитывает все совместные покупки сразу и даёт широкий охват 13%.</div></div>
+      <div class="card glass tilt" data-in="5"><span class="mono">/03 · Нейросеть</span><h3>Two-Tower + SetAttn</h3><q>смысл текста и корзины</q>
+        <div class="how">5 замороженных языковых моделей (ruBERT, E5, RoSBERTa, BGE-M3) + эмбеддинги категорий и Transformer без порядка позиций.</div></div>
+      <div class="card glass tilt hero glow" data-in="6"><span class="badge">наш выбор</span><span class="mono">/04 · Синтез</span><h3>Ранговый ансамбль</h3><q>нейросеть + правила</q>
+        <div class="how">RoSBERTa (3 seed) + Rules scores (α = 0,8) с ранговой нормировкой 1/(10 + r): точность нейросети и объяснимость кассы.</div></div>
+    </div>
+    <div class="impl mono" data-in="6">Стек: Python · PyTorch (CUDA) · HuggingFace Transformers / SentenceTransformers · 60 валидационных обучений · бутстрэп 3 000 выборок</div>
+    <footer class="bottom" data-in="6">
+      <span class="concl">Сравнили 13 вариантов рекомендаций в едином протоколе: от простого частотного топа до ансамбля 15 нейросетевых голов</span>
+      <span class="mono">Конкурс научных проектов · Эвотор ОФД</span>
+    </footer>
+  </section>
+<section class="slide s-arch">
+    <header class="top" data-in="1">
+      <span class="mono r">06 / 10</span>
+    </header>
+    <div class="head">
+      <div class="label" data-in="1">05 — Архитектура системы</div>
+      <h2 class="ttl rgb-in" data-in="2">Проектная архитектура: от чека до подсказки</h2>
+    </div>
+    <div class="pipe">
+      <span class="wire"></span>
+      <div class="node" data-in="3"><div class="dot">1</div><h3>Получение</h3><p>Синтетические чеки / будущая выгрузка ОФД</p></div>
+      <div class="node" data-in="3"><div class="dot">2</div><h3>Очистка</h3><p>Возвраты, дубли, сборка корзин и текстов</p></div>
+      <div class="node core" data-in="4"><div class="dot glow">3</div><h3>ИИ-ядро</h3><p>Two-Tower Set-Attention + матрица правил</p></div>
+      <div class="node" data-in="4"><div class="dot">4</div><h3>Бизнес-фильтр</h3><p>Наличие, цена и допустимость дополнения</p></div>
+      <div class="node" data-in="5"><div class="dot">5</div><h3>Интерфейс</h3>
+        <div class="outs"><span>Касса — 3 подсказки флористу</span><span>Кабинет — связки и закупки</span></div></div>
+    </div>
+    <div class="brackets" data-in="5">
+      <div class="br"><b>Ночью (пакетно)</b><span>кэш эмбеддингов SKU, пересчёт голов Set-Attention и правил</span></div>
+      <div class="br"><b>У кассы (онлайн)</b><span>ранжирование; p50/p95 ещё нужно измерить</span></div>
+    </div>
+    <footer class="bottom" data-in="6">
+      <span class="concl">Тяжёлые языковые энкодеры заморожены и кэшируются заранее — у кассы работает лёгкая векторная голова</span>
+      <span class="mono">Конкурс научных проектов · Эвотор ОФД</span>
+    </footer>
+  </section>
+<section class="slide s-case">
+    <header class="top" data-in="1">
+      <span class="mono r">07 / 10</span>
+    </header>
+    <div class="head" style="right:900px">
+      <div class="label" data-in="1">06 — Сценарий использования</div>
+      <h2 class="ttl rgb-in" data-in="2">Как это работает <em>у кассы</em></h2>
+    </div>
+    <div class="steps">
+      <div class="step" data-in="3"><i>1</i><span>Флорист пробивает цветы — формируется контекст корзины</span></div>
+      <div class="step" data-in="3"><i>2</i><span>Set-Attention взвешивает позиции и ранжирует каталог</span></div>
+      <div class="step" data-in="4"><i>3</i><span>Исключаются товары, которые уже лежат в текущем чеке</span></div>
+      <div class="step" data-in="4"><i>4</i><span>Бизнес-фильтр проверяет наличие, цену и допустимость дополнения</span></div>
+      <div class="step" data-in="5"><i>5</i><span>До трёх дополнений; объяснение статистикой только при наличии правила</span></div>
+      <div class="step key" data-in="5"><i>6</i><span>Решение остаётся за флористом — без навязчивых скриптов</span></div>
+    </div>
+    <div class="pos glass" data-in="3">
+      <div class="bar-top"><span class="label">Касса · текущий чек</span><span class="mono">1 позиция</span></div>
+      <div class="item"><b>Эустома</b><span class="mono">× 1</span></div>
+      <div class="item added-row" style="margin-top:0;border-top:0"><b>Пистакия пучок (зелень)</b><span class="mono">× 1 · добавлено</span></div>
+      <div class="sugg" data-in="5">
+        <span class="label">С этим букетом часто берут</span>
+        <b>Пистакия пучок (зелень)</b>
+        <p>train: 78/169 · <strong>Lift 3,92</strong> · медианная цена 963 ₽</p>
+      </div>
+      <div class="alt" data-in="6">
+        <div><span>Ещё до двух кандидатов</span><span class="mono">после ранжирования и проверки наличия</span></div>
+        <div><span>Интерактивный макет</span><span class="mono">обученная модель к нему не подключена</span></div>
+      </div>
+      <div class="btns" data-in="6"><span class="yes">Предложить</span><span class="no">Пропустить</span></div>
+    </div>
+    <footer class="bottom" data-in="6">
+      <span class="concl">Интерактивный макет: нажмите «Предложить», чтобы добавить рекомендацию в чек</span>
+      <span class="mono">Конкурс научных проектов · Эвотор ОФД</span>
+    </footer>
+  </section>
+<section class="slide s-eval">
+    <header class="top" data-in="1">
+      <span class="mono r">08 / 10</span>
+    </header>
+    <div class="head">
+      <div class="label" data-in="1">07 — Временной протокол и прогресс моделей</div>
+      <h2 class="ttl rgb-in" data-in="2">Временные срезы; октябрь ретроспективный — <em>рост с 8,3% до 24,6%</em></h2>
+    </div>
+    <div class="tl" data-in="3">
+      <div class="months"><span>май · 635</span><span>июнь · 522</span><span>июль · 528</span><span>август · 609</span><span>сентябрь · 616</span><span>октябрь · 627</span></div>
+      <div class="segs"><div class="seg train">Обучение · май–июль / август</div><div class="seg tune">Настройка · 412 + 419</div><div class="seg test">Тест · окт 386</div></div>
+      <span class="mono">Единое SHA-256 маскирование 1 SKU в многотоварных чеках. В октябре: 340 известных целей (из 777 train-SKU) и 46 новых.</span>
+    </div>
+    <div class="how">
+      <div data-in="4"><span class="label">Задание</span><p>Скрываем 1 товар детерминированно — модель выдаёт топ-3 без повтора видимых позиций</p></div>
+      <div data-in="5"><span class="label">Метрики</span><p>Hit@1, Hit@3, MRR@3 и Coverage@3; парный бутстрэп 3 000 выборок (95% ДИ)</p></div>
+      <div data-in="6"><span class="label">Чистота</span><p>Настройки зафиксированы до расчёта метрик запуска; октябрь уже изучался ранее</p></div>
+    </div>
+    <div class="chart">
+      <span class="label" data-in="3">Hit@3 — эволюция от бейзлайна к Эксперименту 2</span>
+      <div class="legend" data-in="3"><span><i style="background:#d8a9a1"></i>сентябрь: отдельные запуски; не усреднение вероятностей</span><span><i style="background:#7b3341"></i>октябрь · тест (386 чеков)</span></div>
+      <div class="mrow" data-in="4"><span>Популярность</span>
+        <div class="pair2">
+          <div class="line sep"><div class="trk"><div class="bar" style="--w:31.9%"></div></div><b>10,5%</b></div>
+          <div class="line oct"><div class="trk"><div class="bar" style="--w:25.2%"></div></div><b>8,3%</b></div>
+        </div></div>
+      <div class="mrow" data-in="4"><span>Гибрид правил</span>
+        <div class="pair2">
+          <div class="line sep"><div class="trk"><div class="bar" style="--w:50.0%"></div></div><b>16,5%</b></div>
+          <div class="line oct"><div class="trk"><div class="bar" style="--w:37.0%"></div></div><b>12,2%</b></div>
+        </div></div>
+      <div class="mrow" data-in="5"><span>Эксп. 1 · E5-small</span>
+        <div class="pair2">
+          <div class="line sep"><div class="trk"><div class="bar" style="--w:84.8%"></div></div><b>27,9%</b></div>
+          <div class="line oct"><div class="trk"><div class="bar" style="--w:62.2%"></div></div><b>20,5%</b></div>
+        </div></div>
+      <div class="mrow win" data-in="5"><span>Эксп. 2 · Ансамбль</span>
+        <div class="pair2">
+          <div class="line sep"><div class="trk"><div class="bar" style="--w:0%"></div></div><b>нет данных</b></div>
+          <div class="line oct"><div class="trk"><div class="bar" style="--w:72.4%"></div></div><b>23,8%</b></div>
+        </div></div>
+      <div class="mrow win" data-in="6"><span>Эксп. 2 · BGE-M3</span>
+        <div class="pair2">
+          <div class="line sep"><div class="trk"><div class="bar" style="--w:0%"></div></div><b>см. приложение</b></div>
+          <div class="line oct"><div class="trk"><div class="bar" style="--w:74.8%"></div></div><b>24,6%</b></div>
+        </div></div>
+    </div>
+    <footer class="bottom" data-in="6">
+      <span class="concl">Лучший наблюдаемый Hit@3 — 24,61%; выбранная по валидации система — 23,83%</span>
+      <span class="mono">Конкурс научных проектов · Эвотор ОФД</span>
+    </footer>
+  </section>
+<section class="slide s-lab s-exp2-res">
+    <header class="top" data-in="1">
+      <span class="mono r">09 / 10</span>
+    </header>
+    <div class="head">
+      <div class="label" data-in="1">08 — Итоги Эксперимента 2 на октябре (n = 386)</div>
+      <h2 class="ttl rgb-in" data-in="2">95 попаданий из 386 — <em>втрое выше популярности</em></h2>
+    </div>
+
+    <div class="lab-left">
+      <div class="kpis kpis-3" data-in="3">
+        <div class="kpi glass win-kpi">
+          <span class="mono">BGE-M3 (3 seed)</span>
+          <div class="num" data-count="24.61" data-decimals="2" data-suffix="%">24,61%</div>
+          <span class="cap">95 / 386 · Hit@1 12,69%</span>
+        </div>
+        <div class="kpi glass win-kpi">
+          <span class="mono">Выбранная система</span>
+          <div class="num" data-count="23.83" data-decimals="2" data-suffix="%">23,83%</div>
+          <span class="cap">92 / 386 · RoSBERTa + Rules</span>
+        </div>
+        <div class="kpi glass">
+          <span class="mono">EASE (item-item)</span>
+          <div class="num" data-count="15.54" data-decimals="2" data-suffix="%">15,54%</div>
+          <span class="cap">60 / 386 · охват 13,00%</span>
+        </div>
+      </div>
+
+      <div class="hair findings" data-in="4">
+        <span class="label">Сравнение 13 методов и поведение внимания</span>
+        <ul class="flist">
+          <li><span class="mono">/01</span><span><b>Плотная группа лидеров:</b> <code>BGE-M3</code> (24,61%), <code>neural_mean</code> 15 голов (24,35%), <code>RoSBERTa</code> (24,09%), заранее выбранный ранговый ансамбль <code>RoSBERTa + Rules α=0,8</code> (23,83%) и <code>ruBERT-tiny2</code> (23,58%, но узкий охват 6,05%) различаются лишь на 1–4 чека.</span></li>
+          <li><span class="mono">/02</span><span><b>Статистическая значимость:</b> по парному бутстрэпу прирост к Popularity составляет <b>+15,5…+16,3 п. п.</b> (к Эксп. 1 прибавилось ещё +16…+24 угаданных чека).</span></li>
+          <li><span class="mono">/03</span><span><b>Успехи и ошибки Attention:</b> в HIT-кейсах модель собирает комплект букета (цветы → плёнка, лента), а в MISS путает оттенки атласных лент (шампань / ягодная / белая) и открытки.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="cshow glass glow" data-in="5">
+      <div class="cshow-top">
+        <span class="label">Результаты и интерпретация (Рис. 2.6, 2.7, 2.9, 2.10)</span>
+        <button class="zoom-btn mono" type="button">Увеличить ↗</button>
+      </div>
+      <div class="ctabs" role="tablist">
+        <button type="button" class="on" data-src="../../research/test/neural/charts/exp2_06_all_methods_metrics.png" data-code="Рис. 2.6" data-cap="Все 13 методов на октябре: нейросетевые варианты дают Hit@3 21,76–24,61% против 12,18% у Hybrid; по широте охвата каталога лидируют Item Similarity (14,93%) и EASE (13,00%).">2.6 Все 13 методов</button>
+        <button type="button" data-src="../../research/test/neural/charts/exp2_07_bootstrap_ci.png" data-code="Рис. 2.7" data-cap="Парные 95% ДИ ΔHit@3 к Popularity: нейросетевой кластер (+13,5…+16,3 п. п.) с большим запасом отделён от классических правил (+3,9 п. п.) и EASE (+7,25 п. п.).">2.7 95% ДИ ΔHit@3</button>
+        <button type="button" data-src="../../research/test/neural/charts/exp2_09_tsne_rosberta.png" data-code="Рис. 2.9" data-cap="t-SNE эмбеддингов RoSBERTa (seed = 35): переход от замороженного текстового пространства к специализированным кластерам кандидатов по категориям магазина.">2.9 t-SNE RoSBERTa</button>
+        <button type="button" data-src="../../research/test/neural/charts/exp2_10_attention_hit_miss.png" data-code="Рис. 2.10" data-tall="1" data-cap="Иллюстрация 3 первых HIT и 3 первых MISS (RoSBERTa, seed = 35): попадания на комплектах упаковки и промахи между цветовыми вариантами лент и открытками.">2.10 HIT vs MISS</button>
+      </div>
+      <div class="cstage">
+        <img src="../../research/test/neural/charts/exp2_06_all_methods_metrics.png" alt="Итоги Эксперимента 2">
+      </div>
+      <div class="ccap">
+        <span class="fig-tag mono">Рис. 2.6</span>
+        <p>Все 13 методов на октябре: нейросетевые варианты дают Hit@3 21,76–24,61% против 12,18% у Hybrid; по широте охвата каталога лидируют Item Similarity (14,93%) и EASE (13,00%).</p>
+      </div>
+    </div>
+
+    <footer class="bottom" data-in="6">
+      <span class="concl">Между опытами изменились ансамбль, энкодер и подбор; их отдельный вклад не установлен</span>
+      <span class="mono">Конкурс научных проектов · Эвотор ОФД</span>
+    </footer>
+  </section>
+<section class="slide s-end">
+    <div class="glowbg"></div>
+    <header class="top" data-in="1">
+      <span class="mono r">10 / 10</span>
+    </header>
+    <div class="head" style="top:150px"><div class="label" data-in="1">09 — Выводы и направления развития</div></div>
+    <div class="hero-num rgb-in" data-in="2">×3,0</div>
+    <h2 class="lead" data-in="2">Внимание к тексту и составу чека угадывает покупку <em>почти втрое чаще популярности</em></h2>
+    <div class="two">
+      <div class="hair" data-in="3"><span class="label">Подтверждённые выводы</span>
+        <ol>
+          <li><span class="mono">/01</span><span>На октябрьском срезе (386 чеков) Hit@3 вырос с 8,29% у популярности и 12,18% у правил до <b>23,83%</b> у выбранного ансамбля RoSBERTa + Rules и <b>24,61%</b> у BGE-M3</span></li>
+          <li><span class="mono">/02</span><span>Наблюдаемый прирост получен без дообучения backbone; влияние архитектуры, отбора и seed отдельно не измерено</span></li>
+          <li><span class="mono">/03</span><span>Экономика правил: базовые ≈2967 ₽ выручки и ≈873 ₽ остатка в месяц — сценарий при неизвестных конверсии и марже</span></li>
+        </ol></div>
+      <div class="hair" data-in="4"><span class="label">Честные ограничения и развитие</span>
+        <ol>
+          <li><span class="mono">/01</span><span>Октябрь во 2-м опыте ретроспективен, а 1 чек равен 0,26 п. п. — требуется независимая проверка на новых месяцах и других магазинах сети</span></li>
+          <li><span class="mono">/02</span><span>Новые SKU (46 задач) и редкий хвост (частота 1–5) не решаются одним текстом — нужны снимки наличия и дебиасинг скоринга новинок</span></li>
+          <li><span class="mono">/03</span><span>Группировать цветовые варианты лент и упаковки, чтобы модель не дробила вероятности между оттенками одного товара</span></li>
+          <li><span class="mono">/04</span><span>Запустить A/B-пилот 1:1 на кассах Эвотор с замером конверсии подсказок и валовой прибыли на подходящий чек</span></li>
+        </ol></div>
+    </div>
+    <footer class="bottom" data-in="6">
+      <span class="thanks">Спасибо за внимание!</span>
+      <span class="mono">Конкурс научных проектов · Эвотор ОФД</span>
+    </footer>
+  </section>
+
+</div>
+</div>
+
+<!-- Полноэкранный просмотр любого из 17 графиков в стиле презентации -->
+<div class="cmodal" id="cmodal" aria-hidden="true">
+  <div class="cmodal-box">
+    <div class="cmodal-bar">
+      <div class="cmodal-meta">
+        <span class="fig-tag mono" id="cm-code">Рис. 1.2</span>
+        <strong id="cm-title">График эксперимента</strong>
+      </div>
+      <div class="cmodal-nav">
+        <button type="button" id="cm-prev" class="mono">← Пред.</button>
+        <span class="mono" id="cm-idx">1 / 17</span>
+        <button type="button" id="cm-next" class="mono">След. →</button>
+        <button type="button" id="cm-close" class="pill-close">Закрыть · Esc</button>
+      </div>
+    </div>
+    <div class="cmodal-body" id="cm-body">
+      <img id="cm-img" src="" alt="">
+    </div>
+  </div>
+</div>
+
+<nav class="release-nav"><a href="appendix.html">Подробности: 4 слайда</a></nav><script src="deck.js"></script>
+</body>
+</html>

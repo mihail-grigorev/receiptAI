@@ -1,0 +1,87 @@
+[
+  {
+    "file": "exp1_01_training_dynamics.png",
+    "sha256": "a54167b813b16350e0bbd11c521bc1820994a5c4271dbd824229f05a0ee67f95",
+    "source": "saved notebook PNG; byte-identical"
+  },
+  {
+    "file": "exp1_02_metrics_coverage.png",
+    "sha256": "873d50944ce197cbfde1df80489d6c2a7794c9447dad43907137e9f83c549e29",
+    "source": "saved notebook PNG; byte-identical"
+  },
+  {
+    "file": "exp1_03_bootstrap_ci.png",
+    "sha256": "9069a4870ef60295380b0d9869722b1149df970c132767ea50435c3483332d5e",
+    "source": "saved notebook PNG; byte-identical"
+  },
+  {
+    "file": "exp1_04_tsne_embeddings.png",
+    "sha256": "8c562984fcf1a540cc7fe23355da6a79905006efce57d5b907679b82e3d29480",
+    "source": "saved notebook PNG; byte-identical"
+  },
+  {
+    "file": "exp1_05_segments_catalog.png",
+    "sha256": "c308dc076bc27fbff3e851e2855cb77588bbfa6a5c90059b295aeffd9c701ad4",
+    "source": "saved notebook PNG; byte-identical"
+  },
+  {
+    "file": "exp1_06_attention_cases.png",
+    "sha256": "34160ba01b6e82a2b30f28b9d6aca31c054f9c65916a1767596878e7d49de961",
+    "source": "saved notebook PNG; byte-identical"
+  },
+  {
+    "file": "exp2_01_curves_bge_m3.png",
+    "sha256": "2f41d3df24c7858bbd4c026151feff90a180f47aca63f69c811f478c54968927",
+    "source": "saved notebook PNG; byte-identical"
+  },
+  {
+    "file": "exp2_02_curves_e5_base.png",
+    "sha256": "e1f8a7ef7686ea5f12e0d097177ba2f1b60922adc54d0503418d78fe36a2165e",
+    "source": "saved notebook PNG; byte-identical"
+  },
+  {
+    "file": "exp2_03_curves_e5_small.png",
+    "sha256": "a0b561830e8cd07ca178ba2a8fa81410fee6956ef9ac35477a8a5721c02b247b",
+    "source": "saved notebook PNG; byte-identical"
+  },
+  {
+    "file": "exp2_04_curves_rosberta.png",
+    "sha256": "6ec41442675ac8f39575ca6e179e31222e9f6d51bdf497c8946df760ef8bff0c",
+    "source": "saved notebook PNG; byte-identical"
+  },
+  {
+    "file": "exp2_05_curves_rubert_tiny2.png",
+    "sha256": "9a73da7db2a474417d4d3d39d2be9978ed5576a927dbb7cbf760af19f00cee88",
+    "source": "saved notebook PNG; byte-identical"
+  },
+  {
+    "file": "exp2_06_all_methods_metrics.png",
+    "sha256": "723c5201cb3e9f01a83ca1a2fa4f399bf87aed0fc510141f04c590deee6e7af1",
+    "source": "saved notebook PNG; byte-identical"
+  },
+  {
+    "file": "exp2_07_bootstrap_ci.png",
+    "sha256": "30530873a40634c7350f9eec6742a71792b0a50576fafd7d7c50834213a3940a",
+    "source": "saved notebook PNG; byte-identical"
+  },
+  {
+    "file": "exp2_08_known_vs_cold.png",
+    "sha256": "9ab10c27d9527321978f2abcc16a81314b1b536800ca1e78dc4b8e18ec1f8776",
+    "source": "saved notebook PNG; byte-identical"
+  },
+  {
+    "file": "exp2_09_tsne_rosberta.png",
+    "sha256": "dbf7a8b7e27a5dacf1142c618cc56c4797b5d7b99c57e4a8122de3a0be487106",
+    "source": "saved notebook PNG; byte-identical"
+  },
+  {
+    "file": "exp2_10_attention_hit_miss.png",
+    "sha256": "5e67e820bb751785db2023f7a53cf375bcf377a102281ee31ef69aa634d0d934",
+    "source": "saved notebook PNG; byte-identical"
+  },
+  {
+    "file": "exp2_11_segments_frequency.png",
+    "sha256": "9cadd82b7f6a3390fe42f5e72cbe582982a3eeb1634b6d61d7b523abb5b4b07a",
+    "source": "saved notebook PNG; byte-identical"
+  }
+]

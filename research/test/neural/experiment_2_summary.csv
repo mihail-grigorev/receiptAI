@@ -1,0 +1,14 @@
+﻿method,n,hit1_percent,hit3_percent,mrr3,coverage3_percent,hits3_inferred,source,values_are_rounded
+popularity,386,3.11,8.29,0.0566,0.9,32,experiment_2.ipynb saved output,True
+rules,386,6.22,12.18,0.0885,6.44,47,experiment_2.ipynb saved output,True
+item_similarity,386,7.77,11.66,0.0933,14.93,45,experiment_2.ipynb saved output,True
+hybrid,386,6.22,12.18,0.0885,7.98,47,experiment_2.ipynb saved output,True
+rubert_tiny2,386,12.69,23.58,0.1723,6.05,91,experiment_2.ipynb saved output,True
+multilingual_e5_small,386,12.69,22.28,0.1671,8.24,86,experiment_2.ipynb saved output,True
+multilingual_e5_base,386,12.18,21.76,0.1615,7.72,84,experiment_2.ipynb saved output,True
+bge_m3,386,12.69,24.61,0.1757,9.14,95,experiment_2.ipynb saved output,True
+rosberta,386,12.18,24.09,0.1714,8.62,93,experiment_2.ipynb saved output,True
+ease,386,8.03,15.54,0.1123,13.0,60,experiment_2.ipynb saved output,True
+rules_scores,386,6.22,12.18,0.0889,7.46,47,experiment_2.ipynb saved output,True
+neural_mean,386,12.44,24.35,0.1736,7.98,94,experiment_2.ipynb saved output,True
+selected_system,386,12.44,23.83,0.1727,9.14,92,experiment_2.ipynb saved output,True

@@ -1,0 +1,4 @@
+﻿month,train_receipts,train_sku,multi_train,samples_per_epoch,tasks,known_targets,cold_targets,cold_unique_targets,new_visible,new_month_sku,strict_upper_bound,rare_targets,frequent_targets
+8,1685,554,1116,4631,412,340,72,42,203,117,0.8252427184466019,48,292
+9,2294,671,1528,6362,419,380,39,24,124,106,0.9069212410501193,36,344
+10,2910,777,1947,8019,386,340,46,30,140,105,0.8808290155440415,36,304

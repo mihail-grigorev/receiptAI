@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-12",
+  "archives": [
+    {
+      "file": "последний вариант .zip",
+      "sha256": "1dc1b23575462fc8d4c778b153dc43e26e996451db45fb5ee2996b8709f42d67",
+      "size": 4958272,
+      "role": "HTML presentation; shortened to 10 main + 4 appendix slides"
+    },
+    {
+      "file": "business.zip",
+      "sha256": "09a3638beb157e23c83c267c024962f205c9694dbef998e87ee57e1f78246c5c",
+      "size": 8254332,
+      "role": "Business sources, diagrams, economics generator and workbook"
+    }
+  ],
+  "notes": "ZIPs were unpacked, not committed. Superseded local drafts were preserved outside Git."
+}

@@ -1,0 +1,7 @@
+﻿mode,checks,hits,hit_at_3_pct,recommended_skus,frequency_skus
+rank_all,419,47,11.22,9,659
+rank_single,419,3,0.72,5,201
+rank_multi,419,47,11.22,8,621
+rules_multi,419,65,15.51,52,621
+rules_all,419,65,15.51,52,659
+rules_single,419,65,15.51,54,201

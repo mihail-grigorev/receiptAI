@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Рекомендательная система для цветочного магазина · receiptAI</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- SVG-фильтры RGB-расслоения (каналы R и B сдвигаются в стороны) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="rgb-split-strong" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+      <feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r"/>
+      <feOffset in="r" dx="-26" dy="0" result="r2"/>
+      <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="g"/>
+      <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="b"/>
+      <feOffset in="b" dx="26" dy="0" result="b2"/>
+      <feBlend in="r2" in2="g" mode="screen" result="rg"/>
+      <feBlend in="rg" in2="b2" mode="screen"/>
+    </filter>
+    <filter id="rgb-split-soft" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+      <feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r"/>
+      <feOffset in="r" dx="-7" dy="0" result="r2"/>
+      <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="g"/>
+      <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="b"/>
+      <feOffset in="b" dx="7" dy="0" result="b2"/>
+      <feBlend in="r2" in2="g" mode="screen" result="rg"/>
+      <feBlend in="rg" in2="b2" mode="screen"/>
+    </filter>
+    <filter id="rgb-split-hover" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+      <feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r"/>
+      <feOffset in="r" dx="-4" dy="0" result="r2"/>
+      <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="g"/>
+      <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="b"/>
+      <feOffset in="b" dx="4" dy="0" result="b2"/>
+      <feBlend in="r2" in2="g" mode="screen" result="rg"/>
+      <feBlend in="rg" in2="b2" mode="screen"/>
+    </filter>
+  </defs>
+</svg>
+
+<div class="vignette"></div>
+
+<div class="viewport">
+<div class="stage" id="stage">
+  <nav class="pager" id="pager"></nav>
+
+  <!-- ============ 1. ТИТУЛ ============ -->
+  <section class="slide s-why">
+    <header class="top" data-in="1">
+      <span class="mono r">01 / 04</span>
+    </header>
+    <div class="head">
+      <div class="label" data-in="1">А1 — Зачем соединять правила и нейросеть</div>
+      <h2 class="ttl rgb-in" data-in="2">Правила дают аргумент, <em>нейросеть — глубину</em></h2>
+    </div>
+    <div class="table">
+      <div class="tr th" data-in="3"><span class="label">Подход</span><span class="label">Сильная сторона</span><span class="label">Ограничение</span></div>
+      <div class="tr" data-in="3"><b>Правила</b><span>Готовый аргумент: «при гортензии смесь была в 84 из 99 train-чеков»</span><span>Слабее в общей задаче восстановления SKU (Hit@3 = 12,18%)</span></div>
+      <div class="tr" data-in="4"><b>EASE и сходство</b><span>Широкий охват каталога (13–14,9% ассортимента)</span><span>Не читают названия и категории, уступают в точности топ-1</span></div>
+      <div class="tr win" data-in="5"><b>Set-Attention + правила</b><span>Видит семантику всего букета и поднимает Hit@3 до 23,8–24,6%</span><span>Требует коммерческого фильтра дешёвых расходников у кассы</span></div>
+    </div>
+    <div class="ex">
+      <div class="label" data-in="3">Устойчивость связки по времени</div>
+      <div class="pair" data-in="4">
+        <div class="top2"><span class="serif">Гортензия → смесь, train</span><span class="num" data-count="85" data-suffix="%">85%</span></div>
+        <div class="track"><div class="bar" style="--w:84.85%"></div></div>
+      </div>
+      <div class="pair weak" data-in="5">
+        <div class="top2"><span class="serif">Та же связка, октябрь</span><span class="num" data-count="24" data-suffix="%">24%</span></div>
+        <div class="track"><div class="bar" style="--w:24%"></div></div>
+      </div>
+      <p class="cap" data-in="6">Train: 84/99 (84,85%); октябрь: 6/25 (24%). Связка выбрана post-hoc с просмотром октября. Раздельные проекции корзины (<code>query_proj</code>) и кандидата (<code>cand_proj</code>) моделируют дополнение, а не просто похожий товар.</p>
+    </div>
+    <footer class="bottom" data-in="6">
+      <span class="concl">Сочетание правил и Two-Tower Set-Attention объединяет точность глубокого обучения с прозрачностью для флориста</span>
+      <span class="mono">Конкурс научных проектов · Эвотор ОФД</span>
+    </footer>
+  </section>
+<section class="slide s-lab s-exp1">
+    <header class="top" data-in="1">
+      <span class="mono r">02 / 04</span>
+    </header>
+    <div class="head">
+      <div class="label" data-in="1">А2 — Эксперимент 1 · проверка нейросетевой гипотезы</div>
+      <h2 class="ttl rgb-in" data-in="2">Two-Tower + Set-Attention: <em>первый скачок до 20,5%</em></h2>
+    </div>
+
+    <div class="lab-left">
+      <div class="kpis" data-in="3">
+        <div class="kpi glass">
+          <span class="mono">E5-small · Hit@3 окт</span>
+          <div class="num" data-count="20.47" data-decimals="2" data-suffix="%">20,47%</div>
+          <span class="cap">79 из 386 чеков (+8,29 п. п. к гибриду)</span>
+        </div>
+        <div class="kpi glass">
+          <span class="mono">ruBERT-tiny2 · сен / окт</span>
+          <div class="num">30,1 → 18,9%</div>
+          <span class="cap">лучший Hit@1 = 10,88% (42 чека)</span>
+        </div>
+      </div>
+
+      <div class="hair findings" data-in="4">
+        <span class="label">Архитектура и уроки первого запуска</span>
+        <ul class="flist">
+          <li><span class="mono">/01</span><span><b>Текст + категории без порядка:</b> замороженные эмбеддинги <code>«Товар + cat1 + cat2»</code> (64 токена, mean pooling) + векторы категорий → <code>Transformer (d=256, 4 головы)</code> + <code>Attention Pooling</code> и обучаемый <code>ID-residual</code>.</span></li>
+          <li><span class="mono">/02</span><span><b>Плато после 15–19 эпох:</b> при фиксированных 25 эпохах и одном <code>seed=35</code> train loss падает с 5,7 до 3,7, но валидационный Hit@3 выходит на плато — нужен early stopping.</span></li>
+          <li><span class="mono">/03</span><span><b>Урок ансамбля и cold-start:</b> прямое смешивание softmax с max-правилами просело до <b>17,62%</b> при смешивании разных шкал; отдельная причинная проверка не проводилась, а на графике полного каталога смешались контекст и кандидаты.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="cshow glass glow" data-in="5">
+      <div class="cshow-top">
+        <span class="label">Графики Эксперимента 1 (6 рисунков)</span>
+        <button class="zoom-btn mono" type="button">Увеличить ↗</button>
+      </div>
+      <div class="ctabs" role="tablist">
+        <button type="button" class="on" data-src="../../research/test/neural/charts/exp1_02_metrics_coverage.png" data-code="Рис. 1.2" data-cap="Октябрь (n = 386): E5-small достигает Hit@3 = 20,47%, ruBERT-tiny2 лидирует по Hit@1 = 10,88%, а Item Similarity держит максимальный охват 14,93%.">1.2 Метрики</button>
+        <button type="button" data-src="../../research/test/neural/charts/exp1_01_training_dynamics.png" data-code="Рис. 1.1" data-cap="Динамика 25 эпох: train loss монотонно падает (5,7 → 3,7), а валидационный Hit@3 на сентябре достигает пика 30,07% у ruBERT (17-я эпоха) и 27,92% у E5 (14-я эпоха).">1.1 Обучение</button>
+        <button type="button" data-src="../../research/test/neural/charts/exp1_03_bootstrap_ci.png" data-code="Рис. 1.3" data-cap="Парный бутстрэп (3 000 выборок): 95% доверительные интервалы ΔHit@3 всех моделей лежат строго правее нуля относительно Popularity.">1.3 Бутстрэп</button>
+        <button type="button" data-src="../../research/test/neural/charts/exp1_04_tsne_embeddings.png" data-code="Рис. 1.4" data-cap="Проекции t-SNE: кандидатная башня перестраивает замороженные текстовые векторы в плотные функциональные кластеры под задачу дополнения чека.">1.4 t-SNE</button>
+        <button type="button" data-src="../../research/test/neural/charts/exp1_05_segments_catalog.png" data-code="Рис. 1.5" data-cap="Слева — преимущество E5-small на корзинах 5–9 товаров; справа — oracle-расширение каталога (требующее разделения новых целей и нового контекста во 2-м опыте).">1.5 Сегменты</button>
+        <button type="button" data-src="../../research/test/neural/charts/exp1_06_attention_cases.png" data-code="Рис. 1.6" data-tall="1" data-cap="Веса Set-Attention на реальных чеках: модель выделяет опорные цветы и упаковку при предсказании лент, матовой плёнки и роз.">1.6 Attention</button>
+      </div>
+      <div class="cstage">
+        <img src="../../research/test/neural/charts/exp1_02_metrics_coverage.png" alt="График Эксперимента 1">
+      </div>
+      <div class="ccap">
+        <span class="fig-tag mono">Рис. 1.2</span>
+        <p>Октябрь (n = 386): E5-small достигает Hit@3 = 20,47%, ruBERT-tiny2 лидирует по Hit@1 = 10,88%, а Item Similarity держит максимальный охват 14,93%.</p>
+      </div>
+    </div>
+
+    <footer class="bottom" data-in="6">
+      <span class="concl">Эксперимент 1 показал прирост и выявил ограничения; вклад факторов требует отдельных абляций</span>
+      <span class="mono">Конкурс научных проектов · Эвотор ОФД</span>
+    </footer>
+  </section>
+<section class="slide s-lab s-exp2-train">
+    <header class="top" data-in="1">
+      <span class="mono r">03 / 04</span>
+    </header>
+    <div class="head">
+      <div class="label" data-in="1">А3 — Эксперимент 2 · поиск архитектуры и динамика</div>
+      <h2 class="ttl rgb-in" data-in="2">5 языковых моделей, <em>60 обучений и 3 seed</em></h2>
+    </div>
+
+    <div class="lab-left">
+      <div class="mini-table glass" data-in="3">
+        <div class="label">Hit@3: среднее лучших одиночных seed, не ансамбль</div>
+        <div class="mt-row mt-th"><span>Энкодер (заморожен, 128 ток.)</span><span>Голова</span><span>Август</span><span>Сентябрь</span></div>
+        <div class="mt-row win"><b>BGE-M3</b><span class="mono">d=256 · ID=1</span><span class="mono">25,65%</span><span class="mono">31,98%</span></div>
+        <div class="mt-row win"><b>RoSBERTa</b><span class="mono">d=128 · ID=1</span><span class="mono">25,40%</span><span class="mono">32,14%</span></div>
+        <div class="mt-row"><b>E5-base</b><span class="mono">d=256 · ID=1</span><span class="mono">25,49%</span><span class="mono">31,82%</span></div>
+        <div class="mt-row"><b>E5-small</b><span class="mono">d=128 · ID=1</span><span class="mono">24,51%</span><span class="mono">31,66%</span></div>
+        <div class="mt-row"><b>ruBERT-tiny2 (CLS)</b><span class="mono">d=128 · ID=0</span><span class="mono">25,32%</span><span class="mono">29,99%</span></div>
+      </div>
+
+      <div class="hair findings" data-in="4">
+        <span class="label">Что изменили во втором эксперименте</span>
+        <ul class="flist">
+          <li><span class="mono">/01</span><span><b>Двухэтапный отбор (1 370 эпох):</b> 20 конфигураций (<code>d ∈ {128, 256} × ID ∈ {0, 1}</code>) на августе и сентябре → подтверждение лучших голов на <code>seed = 35, 71, 123</code> с early stopping (<code>patience = 7</code>, фактически 11–38 эпох).</span></li>
+          <li><span class="mono">/02</span><span><b>Расхождение CE и Hit@3:</b> валидационная cross-entropy достигает минимума рано (6–13 эпоха) и затем растёт, тогда как ранговый <code>Hit@3</code> продолжает улучшаться до 20–26 эпохи.</span></li>
+          <li><span class="mono">/03</span><span><b>Без разморозки backbone:</b> backbone заморожен. Одновременно изменены pooling, головы, срезы, цели и seed; вклад факторов отдельно не измерен.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="cshow glass" data-in="5">
+      <div class="cshow-top">
+        <span class="label">Кривые обучения 5 энкодеров (Рис. 2.1–2.5)</span>
+        <button class="zoom-btn mono" type="button">Увеличить ↗</button>
+      </div>
+      <div class="ctabs" role="tablist">
+        <button type="button" class="on" data-src="../../research/test/neural/charts/exp2_04_curves_rosberta.png" data-code="Рис. 2.4" data-cap="RoSBERTa (d=128, с ID — основа выбранной системы): ранний пик на августе (5–7 эп.) и высокий пик на сентябре (до 32,94% на 20–23 эп.) при росте Val CE после 6-й эпохи.">2.4 RoSBERTa</button>
+        <button type="button" data-src="../../research/test/neural/charts/exp2_01_curves_bge_m3.png" data-code="Рис. 2.1" data-cap="BGE-M3 (d=256, с ID — лидер на октябре): стабильный рост Hit@3 до 25,97% в августе и 32,94% в сентябре; early stopping останавливает обучение на 14–33 эпохе.">2.1 BGE-M3</button>
+        <button type="button" data-src="../../research/test/neural/charts/exp2_05_curves_rubert_tiny2.png" data-code="Рис. 2.5" data-cap="ruBERT-tiny2 (CLS, d=128, без ID): единственный энкодер, выбравший отключение ID-residual — Val CE снижается плавно без резкого позднего разворота.">2.5 ruBERT-tiny2</button>
+        <button type="button" data-src="../../research/test/neural/charts/exp2_03_curves_e5_small.png" data-code="Рис. 2.3" data-cap="multilingual-E5-small (d=128, с ID): сентябрьский Hit@3 достигает 30,55–32,70%; наглядно видно, почему падение train CE не означает улучшение калибровки.">2.3 E5-small</button>
+        <button type="button" data-src="../../research/test/neural/charts/exp2_02_curves_e5_base.png" data-code="Рис. 2.2" data-cap="multilingual-E5-base (d=256, с ID): малый разброс на сентябре (31,74–31,98%), но увеличение размера языковой модели не даёт перевеса над E5-small на октябре.">2.2 E5-base</button>
+      </div>
+      <div class="cstage">
+        <img src="../../research/test/neural/charts/exp2_04_curves_rosberta.png" alt="Кривые обучения Эксперимента 2">
+      </div>
+      <div class="ccap">
+        <span class="fig-tag mono">Рис. 2.4</span>
+        <p>RoSBERTa (d=128, с ID — основа выбранной системы): ранний пик на августе (5–7 эп.) и высокий пик на сентябре (до 32,94% на 20–23 эп.) при росте Val CE после 6-й эпохи.</p>
+      </div>
+    </div>
+
+    <footer class="bottom" data-in="6">
+      <span class="concl">Разным языковым моделям оптимальны разные размерности головы; увеличение числа эпох без early stopping не нужно</span>
+      <span class="mono">Конкурс научных проектов · Эвотор ОФД</span>
+    </footer>
+  </section>
+<section class="slide s-lab s-exp2-biz">
+    <header class="top" data-in="1">
+      <span class="mono r">04 / 04</span>
+    </header>
+    <div class="head">
+      <div class="label" data-in="1">А4 — Границы моделей и перевод метрик в деньги магазина</div>
+      <h2 class="ttl rgb-in" data-in="2">Где ИИ бьёт до 31,5%, <em>а где нужен бизнес-фильтр</em></h2>
+    </div>
+
+    <div class="lab-left">
+      <div class="hair findings" data-in="3" style="margin-top:0">
+        <span class="label">Три ключевых диагностических вывода</span>
+        <ul class="flist">
+          <li><span class="mono">/01</span><span><b>Холодный старт не решается одним текстом:</b> на известных целях (<code>n = 340</code>) Hit@3 достигает <b>26,8–27,9%</b>, но на новых SKU октября (<code>n = 46</code>, 30 уникальных товаров) даже в oracle-каталоге — лишь <b>0–2,17%</b> (1 из 46 у ruBERT и RoSBERTa).</span></li>
+          <li><span class="mono">/02</span><span><b>Длинный хвост и размер чека:</b> на частых товарах (<code>≥ 6</code> покупок, <code>n = 304</code>) нейросети дают <b>27–31%</b>, на редких (<code>1–5</code>, <code>n = 36</code>) — <b>0–8,3%</b>. В крупных букетах <code>10+ SKU</code> лидирует компактный <code>ruBERT-tiny2</code> (<b>31,5%</b>).</span></li>
+          <li><span class="mono">/03</span><span><b>Связь с кассой Twist Craft:</b> 13,6% предложений классической модели дешевле 1 ₽. Для правил базовый сценарий даёт ≈2967 ₽ выручки и ≈873 ₽ остатка в месяц; это допущения, не измеренная монетизация ИИ.</span></li>
+        </ul>
+      </div>
+
+      <div class="biz-strip glass" data-in="4">
+        <div><span class="mono">Эустома → пистакия</span><b>Lift 3,92 · 963 ₽</b></div>
+        <div><span class="mono">Гипсофила → оазис</span><b>Lift 4,44 · 256,80 ₽</b></div>
+        <div class="anti"><span class="mono">Конверт без продаж в октябре</span><b>наличие нужно проверить</b></div>
+      </div>
+    </div>
+
+    <div class="cshow glass" data-in="5">
+      <div class="cshow-top">
+        <span class="label">Диагностика сегментов и холодного старта (Рис. 2.8, 2.11)</span>
+        <button class="zoom-btn mono" type="button">Увеличить ↗</button>
+      </div>
+      <div class="ctabs" role="tablist">
+        <button type="button" class="on" data-src="../../research/test/neural/charts/exp2_08_known_vs_cold.png" data-code="Рис. 2.8" data-cap="Честное разделение октября на известные цели (n = 340, Hit@3 до 27,94% у BGE-M3) и новые цели (n = 46, максимум 2,17% в oracle-режиме причины требуют отдельной проверки).">2.8 Known vs Cold</button>
+        <button type="button" data-src="../../research/test/neural/charts/exp2_11_segments_frequency.png" data-code="Рис. 2.11" data-cap="Слева — рост качества нейросетей от чеков из 2 SKU (16–22%) к крупным букетам 10+ SKU (до 31,5% у ruBERT); справа — контраст между редкими (1–5) и частыми (≥6) целями и устойчивость к новым видимым SKU (n = 140).">2.11 Корзины и частота</button>
+        <button type="button" id="open-all-charts" data-gallery="1" class="gallery-pill">Все 17 графиков ⊞</button>
+      </div>
+      <div class="cstage">
+        <img src="../../research/test/neural/charts/exp2_08_known_vs_cold.png" alt="Холодный старт и сегменты">
+      </div>
+      <div class="ccap">
+        <span class="fig-tag mono">Рис. 2.8</span>
+        <p>Честное разделение октября на известные цели (n = 340, Hit@3 до 27,94% у BGE-M3) и новые цели (n = 46, максимум 2,17% в oracle-режиме причины требуют отдельной проверки).</p>
+      </div>
+    </div>
+
+    <footer class="bottom" data-in="6">
+      <span class="concl">Сильная защита строится на честности: модель решает типовой ассортимент, а новинки и расходники регулирует бизнес-слой</span>
+      <span class="mono">Конкурс научных проектов · Эвотор ОФД</span>
+    </footer>
+  </section>
+
+</div>
+</div>
+
+<!-- Полноэкранный просмотр любого из 17 графиков в стиле презентации -->
+<div class="cmodal" id="cmodal" aria-hidden="true">
+  <div class="cmodal-box">
+    <div class="cmodal-bar">
+      <div class="cmodal-meta">
+        <span class="fig-tag mono" id="cm-code">Рис. 1.2</span>
+        <strong id="cm-title">График эксперимента</strong>
+      </div>
+      <div class="cmodal-nav">
+        <button type="button" id="cm-prev" class="mono">← Пред.</button>
+        <span class="mono" id="cm-idx">1 / 17</span>
+        <button type="button" id="cm-next" class="mono">След. →</button>
+        <button type="button" id="cm-close" class="pill-close">Закрыть · Esc</button>
+      </div>
+    </div>
+    <div class="cmodal-body" id="cm-body">
+      <img id="cm-img" src="" alt="">
+    </div>
+  </div>
+</div>
+
+<nav class="release-nav"><a href="index.html">Основные 10 слайдов</a></nav><script src="deck.js"></script>
+</body>
+</html>
